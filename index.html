@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Diwali</title>
+<style>
+  :root{
+    --bg1: #0f172a;
+    --bg2: #1f2a44;
+    --gold: #ffd37d;
+    --light: #fff7e6;
+  }
+
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    font-family:"Segoe UI", Roboto, system-ui;
+    color:var(--light);
+    overflow:hidden;
+  }
+
+  /* Golden border */
+  .golden-frame{
+    position: fixed; inset:0; pointer-events:none; z-index:999;
+  }
+  .golden-frame::before{
+    content:""; position:absolute; inset:12px; border-radius:20px;
+    border:6px solid var(--gold);
+    box-shadow:0 0 40px rgba(255,211,125,0.3), inset 0 0 16px rgba(255,211,125,0.2);
+  }
+  .golden-frame::after{
+    content:""; position:absolute; inset:6px; border-radius:26px;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+    mix-blend-mode: overlay; filter: blur(8px); opacity:0.85;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer{
+    0% { transform: translateX(-120%); }
+    50% { transform: translateX(120%); }
+    100% { transform: translateX(-120%); }
+  }
+
+  /* Corner Rangoli */
+  .corner{ position: fixed; width:140px; height:140px; z-index:999; }
+  .corner.tl{ top:6px; left:6px; }
+  .corner.tr{ top:6px; right:6px; transform:rotateY(180deg);}
+  .corner.bl{ bottom:6px; left:6px; transform:rotateX(180deg);}
+  .corner.br{ bottom:6px; right:6px; transform:rotate(180deg);}
+  .corner .circle{
+    position:absolute; width:50%; height:50%; left:25%; top:25%;
+    border-radius:50%; background: radial-gradient(circle at 35% 35%, #fff8e8,var(--gold) 60%);
+    box-shadow:0 4px 12px rgba(255,175,56,0.3); animation: glowPulse 3s ease-in-out infinite;
+  }
+  .corner .petal{
+    position:absolute; width:40%; height:40%;
+    border-radius:50%;
+    background: conic-gradient(from 180deg at 50% 50%, rgba(255,215,128,0.95), rgba(255,175,56,0.9), rgba(255,215,128,0.95));
+    filter: blur(0.5px); opacity:0.9;
+  }
+  .corner .petal.p2{ transform: rotate(45deg); top:5%; left:auto; right:5%; }
+  .corner .petal.p3{ transform: rotate(-45deg); top:auto; bottom:5%; left:5%; }
+  .corner .petal.p4{ transform: rotate(90deg); top:auto; bottom:5%; left:auto; right:5%; }
+  @keyframes glowPulse{
+    0%{ transform:scale(1); box-shadow:0 4px 12px rgba(255,175,56,0.2);}
+    50%{ transform:scale(1.05); box-shadow:0 8px 20px rgba(255,175,56,0.3);}
+    100%{ transform:scale(1); box-shadow:0 4px 12px rgba(255,175,56,0.2);}
+  }
+
+  /* Main content */
+  .container{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    position:relative; z-index:1; padding:2rem;
+  }
+  h1{
+    font-size:clamp(2rem,6vw,3rem);
+    opacity:0; transform:translateY(10px);
+    transition:all 1s ease;
+    text-shadow:0 2px 12px rgba(0,0,0,0.6);
+  }
+  #nameStep, #roleStep, #messageBox{
+    opacity:0; transform:translateY(12px); transition:all 0.8s ease; margin-top:16px;
+  }
+  #messageBox{ white-space: pre-line; max-width:550px; }
+  input{ padding:8px 12px; border-radius:6px; border:none; outline:none; }
+  .btn-primary{ padding:8px 14px; border-radius:8px; border:none; background:#ff944d; color:#302217; font-weight:700; cursor:pointer; }
+  .select-btn{ padding:8px 14px; border-radius:8px; border:none; background:#ffd37d; color:#302217; cursor:pointer; font-weight:600; margin:0 6px; }
+
+  /* Made by Sarah */
+  .madeby{
+    opacity:0; position:fixed; bottom:20px; font-size:0.9rem;
+    transition:all 0.8s ease;
+  }
+
+  /* Star-shaped colourful firecrackers */
+  .firecracker{
+    position:absolute; width:6px; height:6px; border-radius:50%;
+    pointer-events:none; opacity:0.9;
+    animation: firecrack 1.5s linear forwards;
+    box-shadow:0 0 6px #fff;
+  }
+  @keyframes firecrack{
+    0%{ transform: scale(1); opacity:0.8; }
+    50%{ transform: scale(2.5); opacity:1; }
+    100%{ transform: scale(0.5); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="golden-frame"></div>
+
+<div class="corner tl"><div class="circle"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+<div class="corner tr"><div class="circle"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+<div class="corner bl"><div class="circle"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+<div class="corner br"><div class="circle"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+
+<div class="container">
+  <h1 id="title">✨ Happy Diwali! 🪔</h1>
+
+  <div id="nameStep">
+    <input type="text" id="nameInput" placeholder="Enter your name (optional)">
+    <button class="btn-primary" id="nextName">Next</button>
+  </div>
+
+  <div id="roleStep">
+    <button class="select-btn" data-role="student">Student</button>
+    <button class="select-btn" data-role="teacher">Teacher</button>
+  </div>
+
+  <div id="messageBox"></div>
+
+  <div class="madeby">Made by Vedant</div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  const title=document.getElementById('title');
+  const nameStep=document.getElementById('nameStep');
+  const roleStep=document.getElementById('roleStep');
+  setTimeout(()=>{ title.style.opacity=1; title.style.transform='translateY(0)'; },200);
+  setTimeout(()=>{ nameStep.style.opacity=1; nameStep.style.transform='translateY(0)'; },2200);
+  setTimeout(()=>{ roleStep.style.opacity=1; roleStep.style.transform='translateY(0)'; },4000);
+});
+
+// Messages & colourful star-shaped firecrackers
+(function(){
+  const btns=document.querySelectorAll('.select-btn');
+  const nameInput=document.getElementById('nameInput');
+  const messageBox=document.getElementById('messageBox');
+  const madeBy=document.querySelector('.madeby');
+
+  btns.forEach(b=>{
+    b.addEventListener('click',()=>{
+      const role=b.dataset.role;
+      btns.forEach(x=>x.style.boxShadow='');
+      b.style.boxShadow='0 4px 12px rgba(0,0,0,0.5)';
+
+      const name=nameInput.value.trim();
+      const templates={
+        student: n=> n? `Dear ${n}, may this Diwali bring you endless knowledge, joy, and sparkling opportunities.\nMay your dreams shine as bright as the festival lights.\nWishing you happiness, success, and laughter with every diyas glow!\nCelebrate this festival with warmth, love, and togetherness!`:
+                        `Wishing you a bright Diwali filled with knowledge, joy, and sparkling opportunities.\nMay every moment shine with happiness, success, and laughter.\nLight up your path with positivity and cheer!\nEnjoy this festival of lights with warmth and love!`,
+        teacher: n=> n? `Respected ${n}, on this Diwali, we extend our heartfelt gratitude for your guidance.\nMay your life shine as brightly as the festival lights, bringing joy and inspiration.\nWishing you peace, prosperity, and happiness all year round.\nThank you for lighting the path of knowledge for us!`:
+                        `Warm Diwali wishes to our wonderful teachers!\nMay your life shine as brightly as the festival lights.\nBringing joy, peace, and endless inspiration every day.\nThank you for guiding and inspiring us throughout the year!`
+      };
+
+      messageBox.style.opacity=0;
+      madeBy.style.opacity=0;
+      setTimeout(()=>{
+        messageBox.textContent=templates[role](name);
+        messageBox.style.opacity=1;
+        setTimeout(()=>{ madeBy.style.opacity=1; },800);
+      },200);
+    });
+  });
+
+  document.getElementById('nextName').addEventListener('click',()=>{
+    const roleStep=document.getElementById('roleStep');
+    roleStep.style.opacity=1; roleStep.style.transform='translateY(0)';
+  });
+
+  nameInput.addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('nextName').click(); });
+
+  // Colourful star-shaped firecrackers
+  function getRandomColor(){
+    const colors = ['#ff4d4d','#ff944d','#fff44d','#4dff4d','#4dffff','#4d4dff','#ff4dff'];
+    return colors[Math.floor(Math.random()*colors.length)];
+  }
+
+  function createFirecracker(x,y){
+    const f=document.createElement('div');
+    f.className='firecracker';
+    const size = 5 + Math.random()*5;
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.left=(x + (Math.random()*100-50))+'px';
+    f.style.top=(y + (Math.random()*100-50))+'px';
+    const c=getRandomColor();
+    f.style.background=c;
+    f.style.boxShadow=`0 0 8px ${c},0 0 16px ${c}`;
+    document.body.appendChild(f);
+    setTimeout(()=>{ f.remove(); },1500);
+  }
+
+  document.body.addEventListener('click', e=>{
+    for(let i=0;i<15;i++) createFirecracker(e.clientX,e.clientY);
+  });
+
+  setInterval(()=>{
+    const x=Math.random()*window.innerWidth;
+    const y=Math.random()*window.innerHeight*0.7;
+    for(let i=0;i<5;i++) createFirecracker(x,y);
+  },800);
+
+})();
+</script>
+</body>
+</html>
